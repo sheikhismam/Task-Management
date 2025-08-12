@@ -1,0 +1,139 @@
+{% extends "dashboard/dashboard.html" %}
+{% block title %}User Dashboard{% endblock title %}
+{% block tasks %}
+<!-- Task Table -->
+<div class="grid sm:grid-cols-1 lg:grid-cols-2 gap-6 px-8">
+  <!-- Today's Task -->
+  <div class="p-6 bg-white rounded-xl shadow-sm">
+    <h1 class="font-bold text-2xl mb-6">Today's Tasks</h1>
+    <div class="flex justify-between items-center my-3">
+      <div class="flex items-center gap-2">
+        <div class="w-2 h-2 bg-green-500 rounded-full"></div>
+        <div class="font-semibold text-lg">Complete project proposal</div>
+      </div>
+      <p>High</p>
+    </div>
+    <div class="flex justify-between items-center my-3">
+      <div class="flex items-center gap-2">
+        <div class="w-2 h-2 bg-yellow-500 rounded-full"></div>
+        <div class="font-semibold text-lg">Review team updates</div>
+      </div>
+      <p>Normal</p>
+    </div>
+    <div class="flex justify-between items-center my-3">
+      <div class="flex items-center gap-2">
+        <div class="w-2 h-2 bg-blue-500 rounded-full"></div>
+        <div class="font-semibold text-lg">Prepare for client meeting</div>
+      </div>
+      <p>Low</p>
+    </div>
+  </div>
+  <!-- All Tasks -->
+  <div class="p-6 bg-white rounded-xl shadow-sm">
+    <h1 class="font-bold text-2xl">All Tasks</h1>
+    <!-- tasks header -->
+    <div class="grid grid-cols-4 text-gray-500 font-bold mt-4">
+      <div>TASK TITLE</div>
+      <div>PRIORITY</div>
+      <div>TEAM</div>
+      <div>CREATED AT</div>
+    </div>
+    <!-- tasks items -->
+    <div class="grid grid-cols-4 pt-5">
+      <div>
+        <div class="flex items-center gap-2">
+          <div class="w-2 h-2 bg-green-500 rounded-full"></div>
+          <div class="font-semibold text-lg">Test Low Task</div>
+        </div>
+      </div>
+      <div class="items-center">
+        <span class="px-2 py-1 bg-blue-200 rounded-md text-sm">Low</span>
+      </div>
+      <div class="flex -space-x-2">
+        <div
+          class="w-8 h-8 bg-blue-500 rounded-full flex justify-center items-center text-white border-2 border-white"
+        >
+          CA
+        </div>
+        <div
+          class="w-8 h-8 bg-green-500 rounded-full flex justify-center items-center text-white border-2 border-white"
+        >
+          JS
+        </div>
+        <div
+          class="w-8 h-8 bg-yellow-500 rounded-full flex justify-center items-center text-white border-2 border-white"
+        >
+          B
+        </div>
+      </div>
+      <div class="text-gray-600 text-md">9 months ago</div>
+    </div>
+    <div class="grid grid-cols-4 pt-5">
+      <div>
+        <div class="flex items-center gap-2">
+          <div class="w-2 h-2 bg-yellow-500 rounded-full"></div>
+          <div class="font-semibold text-lg">Test Task</div>
+        </div>
+      </div>
+      <div class="items-center">
+        <span class="px-2 py-1 bg-gray-200 rounded-md text-sm">Normal</span>
+      </div>
+      <div class="flex -space-x-2">
+        <div
+          class="w-8 h-8 bg-blue-500 rounded-full flex justify-center items-center text-white border-2 border-white"
+        >
+          AJ
+        </div>
+        <div
+          class="w-8 h-8 bg-purple-500 rounded-full flex justify-center items-center text-white border-2 border-white"
+        >
+          EV
+        </div>
+        <div
+          class="w-8 h-8 bg-yellow-500 rounded-full flex justify-center items-center text-white border-2 border-white"
+        >
+          B
+        </div>
+      </div>
+      <div class="text-gray-600 text-md">17 months ago</div>
+    </div>
+    <div class="grid grid-cols-4 pt-5">
+      <div>
+        <div class="flex items-center gap-2">
+          <div class="w-2 h-2 bg-yellow-500 rounded-full"></div>
+          <div class="font-semibold text-lg">Test Task</div>
+        </div>
+      </div>
+      <div class="items-center">
+        <span
+          class="px-2 py-1 bg-red-100 rounded-md text-red-500 font-semibold text-sm"
+          >High</span
+        >
+      </div>
+      <div class="flex -space-x-2">
+        <div
+          class="w-8 h-8 bg-blue-500 rounded-full flex justify-center items-center text-white border-2 border-white"
+        >
+          AJ
+        </div>
+        <div
+          class="w-8 h-8 bg-green-500 rounded-full flex justify-center items-center text-white border-2 border-white"
+        >
+          JS
+        </div>
+        <div
+          class="w-8 h-8 bg-red-500 rounded-full flex justify-center items-center text-white border-2 border-white"
+        >
+          AJ
+        </div>
+        <div
+          class="w-8 h-8 bg-yellow-500 rounded-full flex justify-center items-center text-white border-2 border-white"
+        >
+          B
+        </div>
+      </div>
+      <div class="text-gray-600 text-md">10 months ago</div>
+    </div>
+  </div>
+</div>
+{% endblock tasks %}
