@@ -11,4 +11,7 @@ def manager_dashboard(request):
     return render(request, 'dashboard/manager_dashboard.html')
 
 def test(request):
-    return render (request, 'test.html')
+    return render (request, 'dashboard/test')
+
+def create_task(request):
+    return render(request, 'task_form.html')
