@@ -1,7 +1,9 @@
 from django.shortcuts import render
 from django.http import HttpResponse
 from tasks.forms import TaskForm, TaskModelForm
-from tasks.models import Employee, Task
+from tasks.models import Employee, Task, TaskDetail, Project
+from datetime import date
+from django.db.models import Q, Count, Max, Min, Avg
 # Create your views here.
 def home(request):
     return HttpResponse('Something')
@@ -50,13 +52,5 @@ def create_task(request):
 
 
 def view_task(request):
-    # retrieve all data from task model
-    tasks = Task.objects.all()
-
-    # retrieve a specific task
-    task_3 = Task.objects.get(id=1)
-
-    # fetch the first task
-    first_task = Task.objects.first()
-
-    return render(request, 'show_task.html', {'tasks': tasks, 'task_3': task_3, 'first_task': first_task})
+    projects = Project.objects.annotate(num_task=Count('task')).order_by('num_task')
+    return render(request, 'show_task.html', {'projects': projects})

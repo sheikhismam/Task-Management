@@ -6,18 +6,13 @@
     <title>Document</title>
   </head>
   <body>
-      <div>
-          <ul>
-              {% for task in tasks %}
-                  <li>{{task.status}}</li>
-              {% endfor %}
-          </ul>
-      </div>
-      <div>
-        {{task_3}}
-      </div>
-      <div>
-        {{first_task}}
-      </div>
+    <div>
+      <ul>
+        {% for project in projects %}
+        <li>{{project.num_task}}</li>
+        <li>{{project.name}} </li>
+        {% endfor %}
+      </ul>
+    </div>
   </body>
 </html>
