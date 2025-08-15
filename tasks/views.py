@@ -47,3 +47,16 @@ def create_task(request):
         'form': form
     }
     return render(request, 'task_form.html', context)
+
+
+def view_task(request):
+    # retrieve all data from task model
+    tasks = Task.objects.all()
+
+    # retrieve a specific task
+    task_3 = Task.objects.get(id=1)
+
+    # fetch the first task
+    first_task = Task.objects.first()
+
+    return render(request, 'show_task.html', {'tasks': tasks, 'task_3': task_3, 'first_task': first_task})
