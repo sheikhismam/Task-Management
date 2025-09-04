@@ -1,6 +1,5 @@
 from django.db import models
 
-# Create your models here.
 class Employee(models.Model):
     name = models.CharField(max_length=100)
     email = models.EmailField(unique=True)
@@ -10,6 +9,11 @@ class Employee(models.Model):
 
 
 class Task(models.Model):
+    STATUS_CHOICES = [
+        {'PENDING', 'Pending'},
+        {'COMPLETED', 'Completed'},
+        {'IN_PROGRESS', 'In Progress'}
+    ]
     project = models.ForeignKey(
         "Project", 
         on_delete=models.CASCADE,
@@ -22,10 +26,15 @@ class Task(models.Model):
     title = models.CharField(max_length=250)
     description = models.TextField()
     due_date = models.DateField()
+    status = models.CharField(max_length=15, choices=STATUS_CHOICES, default='PENDING')
     is_completed = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
-    # taskDetail_set
+
+    def __str__(self):
+        return self.title
+
+
 
 class TaskDetail(models.Model):
     task = models.OneToOneField(
@@ -43,8 +52,16 @@ class TaskDetail(models.Model):
         LOW: "Low"
     }
     priority = models.CharField(max_length=1, choices=PRIORITY_OPTIONS, default=LOW)
+    notes = models.TextField(blank=True, null=True)
+
+    def __str__(self):
+        return f'Details from task {self.task.title}'
 
 
 class Project(models.Model):
     name = models.CharField(max_length=100)
+    description = models.TextField(blank=True, null=True)
     start_date = models.DateField()
+
+    def __str__(self):
+        return self.name
