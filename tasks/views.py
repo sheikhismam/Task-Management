@@ -33,10 +33,9 @@ def create_task(request):
     return render(request, 'task_form.html', context)
 
 def view_task(request):
-
-    # projects = Project.objects.prefetch_related('task_set').aggregate(num_of_task=Count('id'))
-    projects = Project.objects.annotate(num_of_tasks=Count('task')).order_by('num_of_tasks')
-    return render(request, 'show_task.html', {'projects': projects})
+    
+    employees = Employee.objects.prefetch_related('task')
+    return render(request, 'show_task.html', {'employees': employees})
 
 
          

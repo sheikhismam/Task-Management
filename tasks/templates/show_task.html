@@ -7,14 +7,14 @@
 </head>
 <body>
     <div>
-        <ol>
-            {% for project in projects %}
-                <li>
-                    <p>{{project.name}}</p>
-                    <span>{{project.num_of_tasks}}</span>
-                </li>
-            {% endfor %}
-        </ol>
+        <p>{{employees.first.name}}</p>
+            <ol>
+                {% for task in employees.first.task.all %}
+                    <li>
+                        {{task.title}}
+                    </li>
+                {% endfor %}
+            </ol>
     </div>
 </body>
 </html>
