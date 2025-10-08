@@ -1,5 +1,5 @@
-{% extends "dashboard/dashboard.html" %}
-{% block title %}Manager Dashboard{% endblock title %}
+{% extends "dashboard/dashboard.html" %} 
+{% block title %}Manager Dashboard{% endblock title %} 
 {% block tasks %}
 <!-- Task Table -->
 <div class="bg-white rounded-2xl p-4 shadow-sm">
@@ -15,107 +15,35 @@
 
   <!-- TASK ITEMS -->
   <div class="divide-y divide-gray-200">
+    {% for task in tasks %}
     <!-- Task item-1 -->
     <div class="grid grid-cols-4 p-4 gap-4">
       <div class="flex items-center gap-2">
         <div class="w-2 h-2 bg-green-500 rounded-full"></div>
         <div class="font-semibold flex items-center">
-          <span class="bg-red-800">Test Low Task</span>
+          <span>{{task.title}}</span>
+          <a href="{% url "update-task" task.id %}" class="px-2 py-1 bg-yellow-400">Edit</a>
+          <form action="{% url "delete-task" task.id %}" method="POST">
+            {% csrf_token %}
+            <button type="submit" class="px-2 py-1 bg-red-500">Delete</button>
+          </form>
         </div>
       </div>
       <div>
         <span class="px-3 bg-blue-50 rounded-full text-blue-600 text-sm"
-          >Low</span
+          >{{task.details.get_priority_display}}</span
         >
       </div>
       <div class="flex -space-x-2">
-        <div
-          class="w-8 h-8 bg-blue-500 rounded-full flex justify-center items-center text-white border-2 border-white text-sm"
-        >
-          CA
+        {% for emp in task.assigned_to.all %}
+        <div class="w-8 h-8 bg-blue-500 rounded-full flex justify-center items-center text-white border-2 border-white text-sm">
+          {{emp.name|slice:":2"}}
         </div>
-        <div
-          class="w-8 h-8 bg-blue-500 rounded-full flex justify-center items-center text-white border-2 border-white text-sm"
-        >
-          JS
-        </div>
-        <div
-          class="w-8 h-8 bg-blue-500 rounded-full flex justify-center items-center text-white border-2 border-white text-sm"
-        >
-          B
-        </div>
+        {% endfor %}
       </div>
-      <div class="text-gray-500">9 months ago</div>
+      <div class="text-gray-500">{{task.created_at|timesince}} ago</div>
     </div>
-    <!-- Task item-2 -->
-    <div class="grid grid-cols-4 p-4 gap-4">
-      <div class="flex items-center gap-2">
-        <div class="w-2 h-2 bg-yellow-500 rounded-full"></div>
-        <div class="font-semibold flex items-center">
-          <span>Test Task</span>
-        </div>
-      </div>
-      <div class="flex items-center">
-        <span class="px-3 bg-red-50 rounded-full text-gray-600 text-sm"
-          >Normal</span
-        >
-      </div>
-      <div class="flex -space-x-2">
-        <div
-          class="w-8 h-8 bg-blue-500 rounded-full flex justify-center items-center text-white border-2 border-white text-sm"
-        >
-          AJ
-        </div>
-        <div
-          class="w-8 h-8 bg-blue-500 rounded-full flex justify-center items-center text-white border-2 border-white text-sm"
-        >
-          EV
-        </div>
-        <div
-          class="w-8 h-8 bg-blue-500 rounded-full flex justify-center items-center text-white border-2 border-white text-sm"
-        >
-          B
-        </div>
-      </div>
-      <div class="text-gray-500">12 months ago</div>
-    </div>
-    <!-- Task item-3 -->
-    <div class="grid grid-cols-4 p-4 gap-4">
-      <div class="flex items-center gap-2">
-        <div class="w-2 h-2 bg-orange-500 rounded-full"></div>
-        <div class="font-semibold flex items-center">
-          <span>Test Task</span>
-        </div>
-      </div>
-      <div class="flex items-center">
-        <span class="px-3 bg-red-300 rounded-full text-red-600 text-sm"
-          >High</span
-        >
-      </div>
-      <div class="flex -space-x-2">
-        <div
-          class="w-8 h-8 bg-blue-500 rounded-full flex justify-center items-center text-white border-2 border-white text-sm"
-        >
-          CA
-        </div>
-        <div
-          class="w-8 h-8 bg-blue-500 rounded-full flex justify-center items-center text-white border-2 border-white text-sm"
-        >
-          JS
-        </div>
-        <div
-          class="w-8 h-8 bg-blue-500 rounded-full flex justify-center items-center text-white border-2 border-white text-sm"
-        >
-          AJ
-        </div>
-        <div
-          class="w-8 h-8 bg-blue-500 rounded-full flex justify-center items-center text-white border-2 border-white text-sm"
-        >
-          B
-        </div>
-      </div>
-      <div class="text-gray-500">12 months ago</div>
-    </div>
+    {% endfor %}
   </div>
 </div>
 {% endblock tasks %}

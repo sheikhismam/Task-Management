@@ -2,7 +2,8 @@
 module.exports = {
   content: [
     "./templates/**/*.html",  //template at the project
-    "./**/templates/**/*.html"  // template inside apps
+    "./**/templates/**/*.html",  // template inside apps
+    './**/forms.py'
   ],
   theme: {
     extend: {},
