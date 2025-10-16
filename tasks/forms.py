@@ -31,7 +31,7 @@ class StyledFormMixin:
 
         
     """Mixin to apply style to form fields"""
-    default_classes = 'border-2 border-green-700 rounded-lg shadow-sm'
+    default_classes = "border-2 border-gray-300 w-full p-3 rounded-lg shadow-sm focus:outline-none focus:border-rose-500 focus:ring-rose-500"
     def apply_styled_widgets(self):
         for field_name, field in self.fields.items():
             if isinstance(field.widget, forms.TextInput):
@@ -56,6 +56,10 @@ class StyledFormMixin:
                 field.widget.attrs.update({
                     'class': 'space-y-2'
                 })
+            # elif isinstance(field.widget, forms.PasswordInput):
+            #     field.widget.attrs.update({
+            #         'class':self.default_classes
+            #     })
             else:
                 print('Printing inside else')
                 field.widget.attrs.update({
