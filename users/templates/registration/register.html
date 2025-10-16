@@ -10,13 +10,13 @@
 <body>
     <h1>Welcome to Authentication</h1>
     <div>
-        {% csrf_token %}
         {% if form.non_field_errors %}
             {% for error in form.non_field_errors %}
                 {{error}}
             {% endfor %}
         {% endif %}
         <form action="" method="POST">
+            {% csrf_token %}
             {% for field in form %}
                 <p>
                     <label for="{{field.id_for_label}}">{{field.label}}</label>
