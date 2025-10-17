@@ -69,7 +69,6 @@ class Project(models.Model):
     def __str__(self):
         return self.name
     
-#signals
 @receiver(m2m_changed, sender=Task.assigned_to.through)
 def notify_employees_on_task_creation(sender, instance, action, **kwargs):
     if action == 'post_add':

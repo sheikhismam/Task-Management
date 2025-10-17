@@ -56,10 +56,10 @@ class StyledFormMixin:
                 field.widget.attrs.update({
                     'class': 'space-y-2'
                 })
-            # elif isinstance(field.widget, forms.PasswordInput):
-            #     field.widget.attrs.update({
-            #         'class':self.default_classes
-            #     })
+            elif isinstance(field.widget, forms.PasswordInput):
+                field.widget.attrs.update({
+                    'class':self.default_classes
+                })
             else:
                 print('Printing inside else')
                 field.widget.attrs.update({

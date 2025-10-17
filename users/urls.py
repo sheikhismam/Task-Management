@@ -5,5 +5,6 @@ urlpatterns = [
     path('register/', register, name='register'),
     path('log-in/', log_in, name="log-in"),
     path('', home, name="home"),
-    path('log-out/', log_out, name='log-out')
+    path('log-out/', log_out, name='log-out'),
+    path('activate/<int:user_id>/<str:token>/', activate_user, name='activate-user')
 ]

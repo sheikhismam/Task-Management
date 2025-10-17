@@ -3,6 +3,8 @@ from django.contrib.auth.models import User
 from django import forms
 import re
 from tasks.forms import StyledFormMixin
+from django.contrib.auth.forms import AuthenticationForm
+
 class RegisterForm(UserCreationForm):
     class Meta:
         model = User
@@ -58,3 +60,8 @@ class CustomRegisterForm(StyledFormMixin, forms.ModelForm):
         if email_exists:
             raise forms.ValidationError('A user with that email already exists')
         return email
+
+
+class LoginForm(StyledFormMixin, AuthenticationForm):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
