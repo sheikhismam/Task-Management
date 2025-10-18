@@ -72,3 +72,15 @@ class AssignRoleForm(StyledFormMixin, forms.Form):
         queryset=Group.objects.all(),
         empty_label="Select a role"
     )
+
+class CreateGroupForm(StyledFormMixin, forms.ModelForm):
+    permission = forms.ModelMultipleChoiceField(
+        queryset=Permission.objects.all(),
+        widget=forms.CheckboxSelectMultiple,
+        required=False,
+        label='Assigned Permission'
+    )
+
+    class Meta:
+        model = Group
+        fields = ['name', 'permission']

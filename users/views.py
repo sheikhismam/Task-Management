@@ -1,7 +1,7 @@
 from django.shortcuts import render, redirect, HttpResponse
 from django.contrib.auth.forms import UserCreationForm
-from django.contrib.auth.models import User
-from users.forms import RegisterForm, CustomRegisterForm, AssignRoleForm
+from django.contrib.auth.models import User, Group
+from users.forms import RegisterForm, CustomRegisterForm, AssignRoleForm, CreateGroupForm
 from django.contrib import messages
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.forms import AuthenticationForm
@@ -35,7 +35,7 @@ def log_in(request):
 def log_out(request):
     if request.method == "POST":
         logout(request)
-        return redirect('sign-in')
+        return redirect('log-in')
     
 def activate_user(request, user_id, token):
     try:
@@ -43,7 +43,7 @@ def activate_user(request, user_id, token):
         if default_token_generator.check_token(user, token):
             user.is_active = True
             user.save()
-            return redirect('register')
+            return redirect('log-in')
         else:
             return HttpResponse('Invalid Id or token')
     except User.DoesNotExist:
@@ -66,4 +66,18 @@ def assign_role(request, user_id):
             return redirect('admin-dashboard')
     return render(request, 'admin/assigned_role.html', {'form': form})    
     
-        
+
+def create_group(request):
+    form = CreateGroupForm()
+    if request.method == "POST":
+        form = CreateGroupForm(request.POST)
+        if form.is_valid():
+            group = form.save()
+            messages.success(request, f'Group {group.name} has been created successfully')
+            return redirect('create-group')
+    return render(request, 'admin/create_group.html', {'form': form})
+
+
+def show_group_list(request):
+    groups = Group.objects.all()
+    return render(request, 'admin/group_list.html', {'groups': groups})

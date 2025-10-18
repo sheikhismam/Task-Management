@@ -1,0 +1,16 @@
+{% extends "admin/dashboard.html" %}
+{% block content %}
+    <div class="w-1/2 mx-auto">
+        <ul>
+            {% for message in messages %}
+                <li class="bg-500 text-white bg-green-400 px-1 py-2">{{message}}</li>
+            {% endfor %}
+        </ul>
+        <form action="" method="POST">
+            {% csrf_token %}
+            {{form.as_p}}
+            <button type="submit" class="px-2 py-1 my-2 text-white bg-blue-600 rounded-md">Create Group</button>
+        </form>
+    </div>
+
+{% endblock content %}
