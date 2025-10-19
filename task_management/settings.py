@@ -145,3 +145,5 @@ EMAIL_PORT = config('EMAIL_PORT')
 
 
 FRONTEND_URL = 'http://127.0.0.1:8000/'
+
+LOGIN_URL = 'log-in'

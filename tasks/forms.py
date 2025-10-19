@@ -39,7 +39,6 @@ class StyledFormMixin:
                     'class': self.default_classes,
                     'placeholder': f'Enter {field.label.lower()}'
                 })
-                print(field.widget.attrs)
             elif isinstance(field.widget, forms.Textarea):
                 field.widget.attrs.update({
                     'class': self.default_classes,
@@ -47,12 +46,10 @@ class StyledFormMixin:
                     'row':5
                 })
             elif isinstance(field.widget, forms.SelectDateWidget):
-                print('Inside data')
                 field.widget.attrs.update({
                     'class': self.default_classes
                 })
             elif isinstance(field.widget, forms.CheckboxSelectMultiple):
-                print('Inside checkbox')
                 field.widget.attrs.update({
                     'class': 'space-y-2'
                 })
@@ -80,19 +77,10 @@ class TaskModelForm(StyledFormMixin, forms.ModelForm):
             'assigned_to': forms.CheckboxSelectMultiple(attrs={})
         }
         
-        
-
-    # """Mixin widget"""
-    # def __init__(self, *arg, **kwarg):
-    #     super().__init__(*arg, **kwarg)
-    #     self.apply_styled_widgets()
+   
 
 
 class TaskDetailModelForm(StyledFormMixin,forms.ModelForm):
     class Meta:
         model = TaskDetail
         fields = ['priority', 'notes']
-
-    # def __init__(self, *arg, **kwarg):
-    #     super().__init__(*arg, **kwarg)
-    #     self.apply_styled_widgets()

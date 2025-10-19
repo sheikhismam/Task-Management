@@ -8,7 +8,7 @@
 <body>
     <h1>Welcome Home</h1>
     {% if user.is_authenticated %}
-        {{user}}
+        {{user.username}}
         <form action="{% url "log-out" %}" method="POST">
             {% csrf_token %}
             <button type="submit">Log Out</button>

@@ -5,13 +5,22 @@ from tasks.models import Employee, Task, TaskDetail, Project
 from datetime import date
 from django.db.models import Q, Count, Max, Min, Avg, Sum
 from django.contrib import messages
-# Create your views here.
+from django.contrib.auth.decorators import user_passes_test, login_required, permission_required
+
+def is_manager(user):
+    return user.groups.filter(name="Manager").exists()
+
+def is_employee(user):
+    return user.groups.filter(name="Employee").exists()
+
 def home(request):
     return HttpResponse('Something')
 
-def user_dashboard(request):
+@user_passes_test(is_employee, login_url='no-permission')
+def employee_dashboard(request):
     return render(request, 'dashboard/user_dashboard.html')
 
+@user_passes_test(is_manager, login_url='no-permission')
 def manager_dashboard(request):
     type = request.GET.get('type', 'all')
     
@@ -42,9 +51,8 @@ def manager_dashboard(request):
     return render(request, 'dashboard/manager_dashboard.html', context)
 
 
-def test(request):
-    return render (request, 'test.html')
-
+@login_required
+@permission_required("tasks.add_task", login_url='no-permission')
 def create_task(request):
     task_form = TaskModelForm()        # for get method
     task_detail_form = TaskDetailModelForm()
@@ -52,7 +60,6 @@ def create_task(request):
         task_form = TaskModelForm(request.POST)
         task_detail_form = TaskDetailModelForm(request.POST)
         if task_form.is_valid() and task_detail_form.is_valid():
-            '''For django Model form data'''
             task = task_form.save()
             task_detail = task_detail_form.save(commit=False)
             task_detail.task = task
@@ -67,7 +74,8 @@ def create_task(request):
     return render(request, 'task_form.html', context)
 
 
-
+@login_required
+@permission_required('tasks.change_task', login_url='no-permission')
 def update_task(request, id):
     task = Task.objects.get(id=id)
     task_form = TaskModelForm(instance=task)        # for get method
@@ -93,6 +101,9 @@ def update_task(request, id):
     }
     return render(request, 'task_form.html', context)
 
+
+@login_required
+@permission_required('tasks.delete_task', login_url='no-permission')
 def delete_task(request, id):
     if request.method == "POST":
         task = Task.objects.get(id=id)
@@ -104,8 +115,9 @@ def delete_task(request, id):
         return redirect('manager-dashboard')
 
 
+@login_required
+@permission_required('tasks.view_task', login_url='no-permission')
 def view_task(request):
-    
     employees = Employee.objects.prefetch_related('task')
     return render(request, 'show_task.html', {'employees': employees})
 
