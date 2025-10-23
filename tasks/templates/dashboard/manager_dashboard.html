@@ -21,12 +21,7 @@
       <div class="flex items-center gap-2">
         <div class="w-2 h-2 bg-green-500 rounded-full"></div>
         <div class="font-semibold flex items-center">
-          <span>{{task.title}}</span>
-          <a href="{% url "update-task" task.id %}" class="px-2 py-1 bg-yellow-400">Edit</a>
-          <form action="{% url "delete-task" task.id %}" method="POST">
-            {% csrf_token %}
-            <button type="submit" class="px-2 py-1 bg-red-500">Delete</button>
-          </form>
+          <a href="{% url "task-details" task.id %}">{{task.title}}</a>
         </div>
       </div>
       <div>
@@ -37,7 +32,7 @@
       <div class="flex -space-x-2">
         {% for emp in task.assigned_to.all %}
         <div class="w-8 h-8 bg-blue-500 rounded-full flex justify-center items-center text-white border-2 border-white text-sm">
-          {{emp.name|slice:":2"}}
+          {{emp.first_name|slice:":2"}}
         </div>
         {% endfor %}
       </div>
