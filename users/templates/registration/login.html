@@ -23,6 +23,7 @@
             {{ form.as_p }}
             <button type="submit" class="bg-blue-500 p-2 mt-2 text-white rounded-md font-bold">Log in</button>
         </form>
+        <p><a href="{% url "password_reset" %}">Forgot Password</a></p>
         </div>
     </div>
 {% endblock content %}

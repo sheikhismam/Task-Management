@@ -6,7 +6,7 @@
     <title>Document</title>
 </head>
 <body>
-    <div>
+    {% comment %} <div>
         <p>{{employees.first.name}}</p>
             <ol>
                 {% for task in employees.first.task.all %}
@@ -15,6 +15,13 @@
                     </li>
                 {% endfor %}
             </ol>
+    </div> {% endcomment %}
+    <div>
+        <p>Project List</p>
+        {% for project in projects %}
+            <li>{{project}}</li>
+            <li>{{project.num_task}}</li>
+        {% endfor %}
     </div>
 </body>
 </html>

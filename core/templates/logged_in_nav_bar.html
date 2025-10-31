@@ -15,7 +15,7 @@
               >Task</a
             >
             <a
-              href="{% url "create-group" %}"
+              href="{% url "create-task" %}"
               class="text-gray-600 hover:text-gray-800"
               >Create Task</a
             >
@@ -40,6 +40,11 @@
                   href="{% url "dashboard" %}"
                   class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
                   >Dashboard</a
+                >
+                <a
+                  href="{% url "profile" %}"
+                  class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                  >Profile</a
                 >
                 <form method="POST" action="{% url "log-out" %}">
                   {% csrf_token %}

@@ -15,7 +15,6 @@ from tasks.models import Task, TaskDetail
 
 
 #     def __init__(self, *args, **kwargs):
-#         # print(args,kwargs)
 #         employees = kwargs.pop("employees", [])
         
 #         super().__init__(*args, **kwargs)
@@ -58,7 +57,6 @@ class StyledFormMixin:
                     'class':self.default_classes
                 })
             else:
-                print('Printing inside else')
                 field.widget.attrs.update({
                     "class": self.default_classes
                 })
