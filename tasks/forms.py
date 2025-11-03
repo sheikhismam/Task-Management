@@ -42,7 +42,7 @@ class StyledFormMixin:
                 field.widget.attrs.update({
                     'class': self.default_classes,
                     'placeholder': f'Enter {field.label.lower()}',
-                    'row':5
+                    'row': 5
                 })
             elif isinstance(field.widget, forms.SelectDateWidget):
                 field.widget.attrs.update({

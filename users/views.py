@@ -1,7 +1,7 @@
 from django.shortcuts import render, redirect, HttpResponse
 from django.contrib.auth.forms import UserCreationForm
-from django.contrib.auth.models import User, Group
-from users.forms import RegisterForm, CustomRegisterForm, AssignRoleForm, CreateGroupForm, CustomPasswordChangeForm, CustomPasswordResetForm, CustomPasswordResetConfirmForm
+from django.contrib.auth.models import Group
+from users.forms import RegisterForm, CustomRegisterForm, AssignRoleForm, CreateGroupForm, CustomPasswordChangeForm, CustomPasswordResetForm, CustomPasswordResetConfirmForm, EditProfileForm
 from django.contrib import messages
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.forms import AuthenticationForm
@@ -13,9 +13,50 @@ from django.contrib.auth.views import LoginView
 from django.views.generic import TemplateView
 from django.contrib.auth.views import  PasswordChangeView, PasswordChangeDoneView, PasswordResetView, PasswordResetConfirmView
 from django.urls import reverse_lazy
+from django.views.generic import UpdateView
+from users.models import CustomUser
+from django.contrib.auth import get_user_model
+
+User = get_user_model()
+
+"""class EditProfileView(UpdateView):
+    model = User
+    form_class = EditProfileForm
+    template_name = 'accounts/update_profile.html'
+    context_object_name = 'form'
+
+    def get_object(self):
+        return self.request.user
+
+    def get_form_kwargs(self):
+        kwargs = super().get_form_kwargs()
+        kwargs['userprofile'] = UserProfile.objects.get(user=self.request.user)
+        return kwargs
+
+    def get_context_data(self, **kwargs):
+        context =  super().get_context_data(**kwargs)
+        user_profile = UserProfile.objects.get(user=self.request.user)
+        context['form'] = self.form_class(instance=self.object, userprofile=user_profile)
+        return context
+    def form_valid(self, form):
+        form.save(commit=True)
+        return redirect('profile')
+"""
+
+class EditProfileView(UpdateView):
+    model = CustomUser
+    form_class = EditProfileForm
+    template_name = 'accounts/update_profile.html'
+    context_object_name = 'form'
+
+    def get_object(self):
+        return self.request.user
+
+    def form_valid(self, form):
+        form.save()
+        return redirect('profile')
 
 
-# test for user
 def is_admin(user):
     return user.groups.filter(name='Admin').exists()
 
@@ -123,6 +164,8 @@ class ProfileView(TemplateView):
         context['name'] = user.get_full_name()
         context['member_since'] = user.date_joined
         context['last_login'] = user.last_login
+        context['bio'] = user.bio
+        context['profile_image'] = user.profile_image
         return context
 
 class ChangePassword(PasswordChangeView):
@@ -139,7 +182,6 @@ class CustomPasswordResetView(PasswordResetView):
         context = super().get_context_data(**kwargs)
         context['protocol'] = 'https' if self.request.is_secure() else 'http'
         context['domain'] = self.request.get_host()
-        print(context)
         return context
 
     def form_valid(self, form):
