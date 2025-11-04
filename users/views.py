@@ -1,47 +1,23 @@
 from django.shortcuts import render, redirect, HttpResponse
-from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.models import Group
-from users.forms import RegisterForm, CustomRegisterForm, AssignRoleForm, CreateGroupForm, CustomPasswordChangeForm, CustomPasswordResetForm, CustomPasswordResetConfirmForm, EditProfileForm
+from users.forms import CustomRegisterForm, AssignRoleForm, CreateGroupForm, CustomPasswordChangeForm, CustomPasswordResetForm, CustomPasswordResetConfirmForm, EditProfileForm
 from django.contrib import messages
-from django.contrib.auth import authenticate, login, logout
-from django.contrib.auth.forms import AuthenticationForm
+from django.contrib.auth import login
 from users.forms import LoginForm
 from django.contrib.auth.tokens import default_token_generator
-from django.contrib.auth.decorators import login_required, user_passes_test
+from django.contrib.auth.decorators import user_passes_test
 from django.db.models import Prefetch
-from django.contrib.auth.views import LoginView
-from django.views.generic import TemplateView
-from django.contrib.auth.views import  PasswordChangeView, PasswordChangeDoneView, PasswordResetView, PasswordResetConfirmView
+from django.contrib.auth.views import LoginView, LogoutView
+from django.views.generic import TemplateView, ListView
+from django.contrib.auth.views import  PasswordChangeView, PasswordResetView, PasswordResetConfirmView
 from django.urls import reverse_lazy
-from django.views.generic import UpdateView
+from django.views.generic import UpdateView, CreateView
 from users.models import CustomUser
 from django.contrib.auth import get_user_model
+from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
+
 
 User = get_user_model()
-
-"""class EditProfileView(UpdateView):
-    model = User
-    form_class = EditProfileForm
-    template_name = 'accounts/update_profile.html'
-    context_object_name = 'form'
-
-    def get_object(self):
-        return self.request.user
-
-    def get_form_kwargs(self):
-        kwargs = super().get_form_kwargs()
-        kwargs['userprofile'] = UserProfile.objects.get(user=self.request.user)
-        return kwargs
-
-    def get_context_data(self, **kwargs):
-        context =  super().get_context_data(**kwargs)
-        user_profile = UserProfile.objects.get(user=self.request.user)
-        context['form'] = self.form_class(instance=self.object, userprofile=user_profile)
-        return context
-    def form_valid(self, form):
-        form.save(commit=True)
-        return redirect('profile')
-"""
 
 class EditProfileView(UpdateView):
     model = CustomUser
@@ -91,13 +67,13 @@ class CustomLoginView(LoginView):
         next_url = self.request.GET.get('next')
         return next_url if next_url  else super().get_success_url()
 
-
-@login_required
-def log_out(request):
-    if request.method == "POST":
-        logout(request)
-        return redirect('log-in')
     
+class LogOutView(LoginRequiredMixin, LogoutView):
+    login_url = 'log-in'
+    def post(self, request, *args, **kwargs):
+        return super().post(request, *args, **kwargs)
+
+
 def activate_user(request, user_id, token):
     try:
         user = User.objects.get(id=user_id)
@@ -110,7 +86,8 @@ def activate_user(request, user_id, token):
     except User.DoesNotExist:
         return HttpResponse('User not found')
 
-# @user_passes_test(is_admin, login_url='no-permission')
+
+@user_passes_test(is_admin, login_url='no-permission')
 def admin_dashboard(request):
     users = User.objects.prefetch_related(
         Prefetch('groups', queryset=Group.objects.all(), to_attr='all_groups')
@@ -121,37 +98,58 @@ def admin_dashboard(request):
             user.group_name = user.all_groups[0].name
         else:
             user.group_name = 'No group assigned'
-    return render(request, 'admin/dashboard.html', {'users': users})
+    return render(request, 'admin/dashboard.html', {'users': users}) 
+    
 
-@user_passes_test(is_admin, login_url='no-permission')
-def assign_role(request, user_id):
-    user = User.objects.get(id=user_id)
-    form = AssignRoleForm()
-    if request.method == "POST":
+class AssignRoleView(LoginRequiredMixin, PermissionRequiredMixin, UpdateView):
+    model = CustomUser
+    form_class = AssignRoleForm
+    template_name = 'admin/assigned_role.html'
+    login_url = 'log-in'
+    permission_required = 'users.change_role'
+    pk_url_kwarg = 'user_id'
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['form'] = self.get_form()
+
+    def get(self, request, *args, **kwargs):
+        form = AssignRoleForm()
+        user = self.request.user
+        return render(request, self.template_name, {'form':form})
+    
+    def post(self, request, *args, **kwargs):
         form = AssignRoleForm(request.POST)
+        user = self.request.user
         if form.is_valid():
             role = form.cleaned_data.get('role')
-            user.groups.clear()     # removes all old roles
+            user.groups.clear()
             user.groups.add(role)
             messages.success(request, f'User {user.username} has been assigned to {role.name} role.')
             return redirect('admin-dashboard')
-    return render(request, 'admin/assigned_role.html', {'form': form})    
-    
-@user_passes_test(is_admin, login_url='no-permission')
-def create_group(request):
-    form = CreateGroupForm()
-    if request.method == "POST":
-        form = CreateGroupForm(request.POST)
-        if form.is_valid():
-            group = form.save()
-            messages.success(request, f'Group {group.name} has been created successfully')
-            return redirect('create-group')
-    return render(request, 'admin/create_group.html', {'form': form})
 
-@user_passes_test(is_admin, login_url='no-permission')
-def show_group_list(request):
-    groups = Group.objects.prefetch_related('permissions').all()
-    return render(request, 'admin/group_list.html', {'groups': groups})
+
+class CreateGroupView(LoginRequiredMixin, PermissionRequiredMixin, CreateView):
+    permission_required = 'users.add_group'
+    form_class = CreateGroupForm
+    template_name = 'admin/create_group.html'
+    success_url = reverse_lazy('group-list')
+    def form_valid(self, form):
+        response = super().form_valid(form)
+        messages.success(self.request, f'A group named {self.object.name} has been created Successfully')
+        return response
+    
+
+class GroupListView(LoginRequiredMixin, PermissionRequiredMixin, ListView):
+    permission_required = 'users.view_group'
+    login_url = 'log-in'
+    context_object_name = 'groups'
+    template_name = 'admin/group_list.html'
+    model = Group
+    def get_queryset(self):
+        queryset = Group.objects.prefetch_related('permissions').all()
+        return queryset
+
 
 class ProfileView(TemplateView):
     template_name = 'accounts/profile.html'
@@ -172,6 +170,7 @@ class ChangePassword(PasswordChangeView):
     template_name = 'accounts/password_change.html'
     form_class = CustomPasswordChangeForm
 
+
 class CustomPasswordResetView(PasswordResetView):
     form_class = CustomPasswordResetForm
     template_name = 'registration/reset_password.html'
@@ -188,6 +187,7 @@ class CustomPasswordResetView(PasswordResetView):
         messages.success(self.request, 'A Reset email has been sent. Please check your email')
         return super().form_valid(form)
     
+
 class CustomPasswordResetConfirmView(PasswordResetConfirmView):
     form_class = CustomPasswordResetConfirmForm
     template_name = 'registration/reset_password.html'

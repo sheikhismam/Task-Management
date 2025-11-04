@@ -78,7 +78,7 @@ class AssignRoleForm(StyledFormMixin, forms.Form):
     )
 
 class CreateGroupForm(StyledFormMixin, forms.ModelForm):
-    permission = forms.ModelMultipleChoiceField(
+    permissions = forms.ModelMultipleChoiceField(
         queryset=Permission.objects.all(),
         widget=forms.CheckboxSelectMultiple,
         required=False,
@@ -87,7 +87,7 @@ class CreateGroupForm(StyledFormMixin, forms.ModelForm):
 
     class Meta:
         model = Group
-        fields = ['name', 'permission']
+        fields = ['name', 'permissions']
 
 class CustomPasswordChangeForm(StyledFormMixin, PasswordChangeForm):
     pass
